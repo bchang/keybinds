@@ -1,0 +1,103 @@
+{
+  "title": "Linux-style Clipboard, Terminal Interrupt, and Word Navigation",
+  "rules": [
+    {
+      "description": "Global Ctrl-C/X/V -> Cmd-C/X/V (Ctrl-Shift-C -> Ctrl-C for Interrupt)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "c",
+            "modifiers": { "mandatory": ["control", "shift"] }
+          },
+          "to": [{ "key_code": "c", "modifiers": ["left_control"] }]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "c",
+            "modifiers": { "mandatory": ["control"] }
+          },
+          "to": [{ "key_code": "c", "modifiers": ["left_command"] }]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "x",
+            "modifiers": { "mandatory": ["control"] }
+          },
+          "to": [{ "key_code": "x", "modifiers": ["left_command"] }]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "v",
+            "modifiers": { "mandatory": ["control"], "optional": ["shift"] }
+          },
+          "to": [{ "key_code": "v", "modifiers": ["left_command"] }]
+        }
+      ]
+    },
+    {
+      "description": "Word navigation/deletion (Ctrl+Arrow/Backspace/Delete -> Option+...) outside terminals",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "left_arrow",
+            "modifiers": { "mandatory": ["control"], "optional": ["shift"] }
+          },
+          "to": [{ "key_code": "left_arrow", "modifiers": ["left_option"] }],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "right_arrow",
+            "modifiers": { "mandatory": ["control"], "optional": ["shift"] }
+          },
+          "to": [{ "key_code": "right_arrow", "modifiers": ["left_option"] }],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "delete_or_backspace",
+            "modifiers": { "mandatory": ["control"] }
+          },
+          "to": [{ "key_code": "delete_or_backspace", "modifiers": ["left_option"] }],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "delete_forward",
+            "modifiers": { "mandatory": ["control"] }
+          },
+          "to": [{ "key_code": "delete_forward", "modifiers": ["left_option"] }],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1275 1650" width="100%" height="100%" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .panel { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 14; }
+      .title { fill: #f8fafc; font-size: 19px; font-weight: 700; }
+      .subtitle { fill: #94a3b8; font-size: 12.5px; }
+      .key-off { fill: #0f172a; stroke: #334155; stroke-width: 1.2; rx: 8; }
+      /* Physical LED colors */
+      .led-blue   { fill: #1d4ed8; fill-opacity: 0.45; stroke: #3b82f6; stroke-width: 2.2; rx: 8; }
+      .led-green  { fill: #047857; fill-opacity: 0.45; stroke: #10b981; stroke-width: 2.2; rx: 8; }
+      .led-yellow { fill: #a16207; fill-opacity: 0.45; stroke: #eab308; stroke-width: 2.2; rx: 8; }
+      .led-red    { fill: #b91c1c; fill-opacity: 0.45; stroke: #ef4444; stroke-width: 2.2; rx: 8; }
+      .led-orange { fill: #c2410c; fill-opacity: 0.45; stroke: #f97316; stroke-width: 2.2; rx: 8; }
+      .led-white  { fill: #64748b; fill-opacity: 0.45; stroke: #f8fafc; stroke-width: 2.2; rx: 8; }
+      .led-ice    { fill: #0284c7; fill-opacity: 0.35; stroke: #bae6fd; stroke-width: 2.4; rx: 8; }
+      .led-coral  { fill: #e11d48; fill-opacity: 0.45; stroke: #fb7185; stroke-width: 2.2; rx: 8; }
+      .led-purple { fill: #6d28d9; fill-opacity: 0.45; stroke: #a855f7; stroke-width: 2.2; rx: 8; }
+      .led-pink   { fill: #be185d; fill-opacity: 0.45; stroke: #ec4899; stroke-width: 2.2; rx: 8; }
+      .led-cyan   { fill: #0e7490; fill-opacity: 0.45; stroke: #06b6d4; stroke-width: 2.2; rx: 8; }
+      .led-teal   { fill: #0f766e; fill-opacity: 0.45; stroke: #14b8a6; stroke-width: 2.2; rx: 8; }
+      .led-mint   { fill: #059669; fill-opacity: 0.40; stroke: #6ee7b7; stroke-width: 2.2; rx: 8; }
+
+      /* Combo Badges &amp; Connectors */
+      .combo-line { stroke: #f59e0b; stroke-width: 2; stroke-dasharray: 3 2; fill: none; }
+      .combo-pill { fill: #78350f; stroke: #fbbf24; stroke-width: 1.5; rx: 6; }
+      .combo-text { fill: #fef3c7; font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+      .combo-box  { fill: #0f172a; stroke: #475569; stroke-width: 1.2; rx: 8; }
+
+      @keyframes aurora {
+        0%   { fill: #0f172a; stroke: #1e293b; }
+        33%  { fill: #1e1b4b; stroke: #6366f1; }
+        66%  { fill: #042f2e; stroke: #14b8a6; }
+        100% { fill: #0f172a; stroke: #1e293b; }
+      }
+      .led-anim1  { animation: aurora 4s infinite ease-in-out 0.0s; stroke-width: 1.5; rx: 8; }
+      .led-anim2  { animation: aurora 4s infinite ease-in-out 0.4s; stroke-width: 1.5; rx: 8; }
+      .led-anim3  { animation: aurora 4s infinite ease-in-out 0.8s; stroke-width: 1.5; rx: 8; }
+      .led-anim4  { animation: aurora 4s infinite ease-in-out 1.2s; stroke-width: 1.5; rx: 8; }
+      .led-anim5  { animation: aurora 4s infinite ease-in-out 1.6s; stroke-width: 1.5; rx: 8; }
+
+      .label { fill: #f8fafc; font-size: 13px; font-weight: 600; text-anchor: middle; }
+      .sublabel { fill: #cbd5e1; font-size: 10px; text-anchor: middle; }
+      .maclabel { fill: #93c5fd; font-size: 9.5px; text-anchor: middle; }
+      .dim { fill: #64748b; font-size: 11px; text-anchor: middle; }
+
+      /* Print-friendly override for 8.5" x 11" paper */
+      @media print {
+        .bg { fill: #ffffff !important; }
+        .panel { fill: #f8fafc !important; stroke: #94a3b8 !important; }
+        .title { fill: #0f172a !important; }
+        .subtitle { fill: #334155 !important; }
+        .key-off, .led-anim1, .led-anim2, .led-anim3, .led-anim4, .led-anim5 { fill: #ffffff !important; stroke: #cbd5e1 !important; animation: none !important; }
+        .label { fill: #0f172a !important; }
+        .sublabel { fill: #334155 !important; }
+        .maclabel { fill: #1e40af !important; }
+        .dim { fill: #64748b !important; }
+        .combo-box { fill: #f1f5f9 !important; stroke: #94a3b8 !important; }
+        .combo-pill { fill: #fef3c7 !important; stroke: #d97706 !important; }
+        .combo-text { fill: #78350f !important; }
+        .led-blue   { fill: #dbeafe !important; stroke: #2563eb !important; }
+        .led-green  { fill: #d1fae5 !important; stroke: #059669 !important; }
+        .led-yellow { fill: #fef9c3 !important; stroke: #ca8a04 !important; }
+        .led-red    { fill: #fee2e2 !important; stroke: #dc2626 !important; }
+        .led-orange { fill: #ffedd5 !important; stroke: #ea580c !important; }
+        .led-white  { fill: #f1f5f9 !important; stroke: #475569 !important; }
+        .led-ice    { fill: #e0f2fe !important; stroke: #0284c7 !important; }
+        .led-coral  { fill: #ffe4e6 !important; stroke: #e11d48 !important; }
+        .led-purple { fill: #f3e8ff !important; stroke: #7c3aed !important; }
+        .led-cyan   { fill: #cffafe !important; stroke: #0891b2 !important; }
+        .led-teal   { fill: #ccfbf1 !important; stroke: #0d9488 !important; }
+        .led-mint   { fill: #ecfdf5 !important; stroke: #10b981 !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1275" height="1650" class="bg" rx="16"/>
+
+  <!-- ========================================================================= -->
+  <!-- PANEL 1: LAYER 0 (BASE LAYER + CHORD COMBOS)                              -->
+  <!-- ========================================================================= -->
+  <rect x="20" y="18" width="1235" height="560" class="panel"/>
+  <text x="45" y="48" class="title">LAYER 0 — BASE LAYER &amp; CHORD COMBOS (Ice Blue = 1–0  |  Yellow = Layer Hold Triggers)</text>
+  <text x="45" y="68" class="subtitle">Hold Tab = Layer 1 (Numpad)   |   Hold Either Key Below C or V = Layer 2 (Nav, F-Keys, Workspaces)   |   Gold Pills = 2-Key Combos</text>
+
+  <!-- LEFT HAND (L0 LEDs + COMBOS) -->
+  <g transform="translate(45, 92)">
+    <!-- Row 1 -->
+    <g transform="translate(0, 0)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">`</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-ice"/><text x="84" y="27" class="label">1</text>
+      <rect x="116" y="0" width="52" height="46" class="led-ice"/><text x="142" y="27" class="label">2</text>
+      <rect x="174" y="0" width="52" height="46" class="led-ice"/><text x="200" y="27" class="label">3</text>
+      <rect x="232" y="0" width="52" height="46" class="led-ice"/><text x="258" y="27" class="label">4</text>
+      <rect x="290" y="0" width="52" height="46" class="led-ice"/><text x="316" y="27" class="label">5</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="21" class="dim">CapsW</text><text x="374" y="35" class="sublabel">Toggle</text>
+    </g>
+    <!-- Row 2 -->
+    <g transform="translate(0, 52)">
+      <rect x="0"   y="0" width="52" height="46" class="led-yellow"/><text x="26" y="19" class="label">Tab</text><text x="26" y="34" class="sublabel">Hold: L1</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">Q</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">W</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">E</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">R</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">T</text>
+      <rect x="348" y="0" width="52" height="46" class="led-blue"/><text x="374" y="27" class="label">RShift</text>
+    </g>
+    <!-- Row 3 -->
+    <g transform="translate(0, 104)">
+      <rect x="0"   y="0" width="52" height="46" class="led-blue"/><text x="26" y="27" class="label">LCtrl</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">A</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">S</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">D</text>
+      <rect x="232" y="0" width="52" height="46" class="led-teal"/><text x="258" y="21" class="label">F</text><text x="258" y="35" class="sublabel">Home</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">G</text>
+      <rect x="348" y="0" width="52" height="46" class="led-blue"/><text x="374" y="27" class="label">RCtrl</text>
+    </g>
+    <!-- Row 4 -->
+    <g transform="translate(0, 156)">
+      <rect x="0"   y="0" width="52" height="46" class="led-blue"/><text x="26" y="27" class="label">LShift</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">Z</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">X</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">C</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">V</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">B</text>
+    </g>
+    <!-- Row 5 -->
+    <g transform="translate(0, 208)">
+      <rect x="0"   y="0" width="52" height="46" class="led-blue"/><text x="26" y="27" class="label">LCtrl</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-purple"/><text x="84" y="27" class="label">LGUI</text>
+      <rect x="116" y="0" width="52" height="46" class="led-purple"/><text x="142" y="27" class="label">LAlt</text>
+      <rect x="174" y="0" width="52" height="46" class="led-yellow"/><text x="200" y="20" class="label">MO(2)</text><text x="200" y="35" class="sublabel">Hold: L2</text>
+      <rect x="232" y="0" width="52" height="46" class="led-yellow"/><text x="258" y="20" class="label">MO(2)</text><text x="258" y="35" class="sublabel">Hold: L2</text>
+    </g>
+
+    <!-- Left-Hand Visual Combo Overlays -->
+    <!-- Combo: ` + Tab = Esc -->
+    <rect x="4" y="41" width="44" height="16" class="combo-pill"/>
+    <text x="26" y="52" class="combo-text">`+Tab=Esc</text>
+
+    <!-- Combo: W + Tab = Ctrl+W -->
+    <line x1="52" y1="62" x2="116" y2="62" class="combo-line"/>
+    <rect x="58" y="54" width="52" height="15" class="combo-pill"/>
+    <text x="84" y="65" class="combo-text">Tab+W=^W</text>
+
+    <!-- Combo: W + R = Ctrl+R -->
+    <line x1="168" y1="88" x2="232" y2="88" class="combo-line"/>
+    <rect x="174" y="80" width="52" height="15" class="combo-pill"/>
+    <text x="200" y="91" class="combo-text">W+R = ^R</text>
+
+    <!-- Combo: D + F = Esc (Mirrors J + K = Esc) -->
+    <rect x="207" y="119" width="44" height="16" class="combo-pill"/>
+    <text x="229" y="130" class="combo-text">D+F=Esc</text>
+
+    <!-- Left Thumb Cluster -->
+    <g transform="translate(352, 205) rotate(22)">
+      <rect x="0" y="0" width="160" height="42" class="led-orange"/><text x="80" y="18" class="label">Backspace</text><text x="80" y="32" class="sublabel">(1 Char ←)</text>
+      <rect x="0"   y="48" width="50" height="80" class="led-white"/><text x="25" y="84" class="label">Space</text><text x="25" y="100" class="sublabel">Rest</text>
+      <rect x="55"  y="48" width="50" height="80" class="led-purple"/><text x="80" y="92" class="label">RGUI</text>
+      <rect x="110" y="48" width="50" height="80" class="led-purple"/><text x="135" y="92" class="label">RAlt</text>
+    </g>
+  </g>
+
+  <!-- RIGHT HAND (L0 LEDs + J+K COMBO) -->
+  <g transform="translate(815, 92)">
+    <g transform="translate(0, 0)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">=</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-ice"/><text x="84" y="27" class="label">6</text>
+      <rect x="116" y="0" width="52" height="46" class="led-ice"/><text x="142" y="27" class="label">7</text>
+      <rect x="174" y="0" width="52" height="46" class="led-ice"/><text x="200" y="27" class="label">8</text>
+      <rect x="232" y="0" width="52" height="46" class="led-ice"/><text x="258" y="27" class="label">9</text>
+      <rect x="290" y="0" width="52" height="46" class="led-ice"/><text x="316" y="27" class="label">0</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">-</text>
+    </g>
+    <g transform="translate(0, 52)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">[</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">Y</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">U</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">I</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">O</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">P</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">\</text>
+    </g>
+    <g transform="translate(0, 104)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">]</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">H</text>
+      <rect x="116" y="0" width="52" height="46" class="led-teal"/><text x="142" y="21" class="label">J</text><text x="142" y="35" class="sublabel">Home</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">K</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">L</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">;</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">'</text>
+    </g>
+    <!-- Right-Hand Combo: J + K = Esc -->
+    <rect x="149" y="119" width="44" height="16" class="combo-pill"/>
+    <text x="171" y="130" class="combo-text">J+K=Esc</text>
+
+    <g transform="translate(58, 156)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">N</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">M</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">,</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">.</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">/</text>
+      <rect x="290" y="0" width="52" height="46" class="led-blue"/><text x="316" y="27" class="label">RShift</text>
+    </g>
+    <g transform="translate(116, 208)">
+      <rect x="0"   y="0" width="52" height="46" class="led-green"/><text x="26" y="27" class="label">←</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-green"/><text x="84" y="27" class="label">→</text>
+      <rect x="116" y="0" width="52" height="46" class="led-green"/><text x="142" y="27" class="label">↓</text>
+      <rect x="174" y="0" width="52" height="46" class="led-green"/><text x="200" y="27" class="label">↑</text>
+      <rect x="232" y="0" width="52" height="46" class="led-blue"/><text x="258" y="27" class="label">RCtrl</text>
+    </g>
+    <g transform="translate(48, 205) rotate(-22)">
+      <rect x="-160" y="0" width="160" height="42" class="led-orange"/><text x="-80" y="18" class="label">Delete</text><text x="-80" y="32" class="sublabel">(1 Char →)</text>
+      <rect x="-160" y="48" width="50" height="80" class="led-cyan"/><text x="-135" y="80" class="label">Tab ←</text><text x="-135" y="96" class="sublabel">Ctrl+PgUp</text>
+      <rect x="-105" y="48" width="50" height="80" class="led-cyan"/><text x="-80" y="80" class="label">Tab →</text><text x="-80" y="96" class="sublabel">Ctrl+PgDn</text>
+      <rect x="-50"  y="48" width="50" height="80" class="led-white"/><text x="-25" y="84" class="label">Enter</text><text x="-25" y="100" class="sublabel">Rest</text>
+    </g>
+  </g>
+
+  <!-- CHORD COMBOS SUMMARY BAR AT BOTTOM OF LAYER 0 -->
+  <rect x="45" y="514" width="1185" height="48" class="combo-box"/>
+  <text x="65" y="534" fill="#fbbf24" font-size="12.5" font-weight="700">2-KEY CHORD COMBOS (Press Both Keys Simultaneously on Layer 0):</text>
+  <text x="65" y="552" class="subtitle" font-size="12.5">• D + F = Escape     • J + K = Escape     • ` + Tab = Escape     • W + R = Ctrl+R (Redo / Reload)     • Tab + W = Ctrl+W (Close Tab)</text>
+
+
+  <!-- ========================================================================= -->
+  <!-- PANEL 2: LAYER 1 (HOLD TAB = NUMPAD & RANDOM LEFT-HAND ANIMATIONS)        -->
+  <!-- ========================================================================= -->
+  <rect x="20" y="596" width="1235" height="500" class="panel"/>
+  <text x="45" y="626" class="title">LAYER 1 — NUMPAD &amp; HARDWARE CONTROLS (Hold 'Tab' with Left Pinky/Ring Finger)</text>
+  <text x="45" y="646" class="subtitle">Ice Blue = Numpad 0–9  |  Teal = Operators (+ - * / .)  |  Purple = CapsLk &amp; NumLk (Green=On)  |  Mint = Brightness  |  Red = Reset  |  ~ = Random Animation</text>
+
+  <!-- LEFT HAND (L1 LEDs) -->
+  <g transform="translate(45, 672)">
+    <g transform="translate(0, 0)">
+      <rect x="0"   y="0" width="52" height="46" class="led-orange"/><text x="26" y="27" class="label">Esc</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-anim1"/><text x="84" y="27" class="dim">~</text>
+      <rect x="116" y="0" width="52" height="46" class="led-anim2"/><text x="142" y="27" class="dim">~</text>
+      <rect x="174" y="0" width="52" height="46" class="led-anim3"/><text x="200" y="27" class="dim">~</text>
+      <rect x="232" y="0" width="52" height="46" class="led-anim4"/><text x="258" y="27" class="dim">~</text>
+      <rect x="290" y="0" width="52" height="46" class="led-anim5"/><text x="316" y="27" class="dim">~</text>
+      <rect x="348" y="0" width="52" height="46" class="led-purple"/><text x="374" y="21" class="label">CapsLk</text><text x="374" y="35" class="sublabel">(Grn=On)</text>
+    </g>
+    <g transform="translate(0, 52)">
+      <rect x="0"   y="0" width="52" height="46" class="led-yellow"/><text x="26" y="20" class="label">HELD</text><text x="26" y="35" class="sublabel">Tab</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-anim2"/><text x="84" y="27" class="dim">~</text>
+      <rect x="116" y="0" width="52" height="46" class="led-anim3"/><text x="142" y="27" class="dim">~</text>
+      <rect x="174" y="0" width="52" height="46" class="led-anim4"/><text x="200" y="27" class="dim">~</text>
+      <rect x="232" y="0" width="52" height="46" class="led-anim5"/><text x="258" y="27" class="dim">~</text>
+      <rect x="290" y="0" width="52" height="46" class="led-anim1"/><text x="316" y="27" class="dim">~</text>
+      <rect x="348" y="0" width="52" height="46" class="led-anim2"/><text x="374" y="27" class="dim">~</text>
+    </g>
+    <g transform="translate(0, 104)">
+      <rect x="0"   y="0" width="52" height="46" class="led-anim2"/><text x="26" y="27" class="dim">~</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-anim3"/><text x="84" y="27" class="dim">~</text>
+      <rect x="116" y="0" width="52" height="46" class="led-anim4"/><text x="142" y="27" class="dim">~</text>
+      <rect x="174" y="0" width="52" height="46" class="led-anim5"/><text x="200" y="27" class="dim">~</text>
+      <rect x="232" y="0" width="52" height="46" class="led-anim1"/><text x="258" y="27" class="dim">~</text>
+      <rect x="290" y="0" width="52" height="46" class="led-anim2"/><text x="316" y="27" class="dim">~</text>
+      <rect x="348" y="0" width="52" height="46" class="led-anim3"/><text x="374" y="27" class="dim">~</text>
+    </g>
+    <g transform="translate(0, 156)">
+      <rect x="0"   y="0" width="52" height="46" class="led-anim3"/><text x="26" y="27" class="dim">~</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-anim4"/><text x="84" y="27" class="dim">~</text>
+      <rect x="116" y="0" width="52" height="46" class="led-anim5"/><text x="142" y="27" class="dim">~</text>
+      <rect x="174" y="0" width="52" height="46" class="led-anim1"/><text x="200" y="27" class="dim">~</text>
+      <rect x="232" y="0" width="52" height="46" class="led-anim2"/><text x="258" y="27" class="dim">~</text>
+      <rect x="290" y="0" width="52" height="46" class="led-anim3"/><text x="316" y="27" class="dim">~</text>
+    </g>
+    <g transform="translate(0, 208)">
+      <rect x="0"   y="0" width="52" height="46" class="led-anim4"/><text x="26" y="27" class="dim">~</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-anim5"/><text x="84" y="27" class="dim">~</text>
+      <rect x="116" y="0" width="52" height="46" class="led-anim1"/><text x="142" y="27" class="dim">~</text>
+      <rect x="174" y="0" width="52" height="46" class="led-anim2"/><text x="200" y="27" class="dim">~</text>
+      <rect x="232" y="0" width="52" height="46" class="led-anim3"/><text x="258" y="27" class="dim">~</text>
+    </g>
+    <g transform="translate(352, 205) rotate(22)">
+      <rect x="0" y="0" width="160" height="42" class="led-anim4"/><text x="80" y="26" class="dim">~ Backspace (▽) ~</text>
+      <rect x="0"   y="48" width="50" height="80" class="led-anim5"/><text x="25" y="92" class="dim">~</text>
+      <rect x="55"  y="48" width="50" height="80" class="led-mint"/><text x="80" y="80" class="label">Brght</text><text x="80" y="96" class="sublabel">Down</text>
+      <rect x="110" y="48" width="50" height="80" class="led-mint"/><text x="135" y="80" class="label">Brght</text><text x="135" y="96" class="sublabel">Up</text>
+    </g>
+  </g>
+
+  <!-- RIGHT HAND (L1 LEDs) -->
+  <g transform="translate(815, 672)">
+    <g transform="translate(0, 0)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">▽</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">▽</text>
+      <rect x="116" y="0" width="52" height="46" class="led-purple"/><text x="142" y="21" class="label">NumLk</text><text x="142" y="35" class="sublabel">(Grn=On)</text>
+      <rect x="174" y="0" width="52" height="46" class="led-teal"/><text x="200" y="27" class="label">KP /</text>
+      <rect x="232" y="0" width="52" height="46" class="led-teal"/><text x="258" y="27" class="label">KP *</text>
+      <rect x="290" y="0" width="52" height="46" class="led-teal"/><text x="316" y="27" class="label">KP -</text>
+      <rect x="348" y="0" width="52" height="46" class="led-red"/><text x="374" y="21" class="label">Reset</text><text x="374" y="35" class="sublabel">QK_BOOT</text>
+    </g>
+    <g transform="translate(0, 52)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">▽</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">▽</text>
+      <rect x="116" y="0" width="52" height="46" class="led-ice"/><text x="142" y="27" class="label">KP 7</text>
+      <rect x="174" y="0" width="52" height="46" class="led-ice"/><text x="200" y="27" class="label">KP 8</text>
+      <rect x="232" y="0" width="52" height="46" class="led-ice"/><text x="258" y="27" class="label">KP 9</text>
+      <rect x="290" y="0" width="52" height="46" class="led-teal"/><text x="316" y="27" class="label">KP +</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(0, 104)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">▽</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">▽</text>
+      <rect x="116" y="0" width="52" height="46" class="led-ice"/><text x="142" y="27" class="label">KP 4</text>
+      <rect x="174" y="0" width="52" height="46" class="led-ice"/><text x="200" y="27" class="label">KP 5</text>
+      <rect x="232" y="0" width="52" height="46" class="led-ice"/><text x="258" y="27" class="label">KP 6</text>
+      <rect x="290" y="0" width="52" height="46" class="led-teal"/><text x="316" y="27" class="label">KP +</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(58, 156)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">▽</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-ice"/><text x="84" y="27" class="label">KP 1</text>
+      <rect x="116" y="0" width="52" height="46" class="led-ice"/><text x="142" y="27" class="label">KP 2</text>
+      <rect x="174" y="0" width="52" height="46" class="led-ice"/><text x="200" y="27" class="label">KP 3</text>
+      <rect x="232" y="0" width="52" height="46" class="led-blue"/><text x="258" y="27" class="label">KP Ent</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(116, 208)">
+      <rect x="0"   y="0" width="52" height="46" class="led-ice"/><text x="26" y="27" class="label">KP 0</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-ice"/><text x="84" y="27" class="label">KP 0</text>
+      <rect x="116" y="0" width="52" height="46" class="led-teal"/><text x="142" y="27" class="label">KP .</text>
+      <rect x="174" y="0" width="52" height="46" class="led-blue"/><text x="200" y="27" class="label">KP Ent</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(48, 205) rotate(-22)">
+      <rect x="-160" y="0" width="160" height="42" class="key-off"/><text x="-80" y="26" class="dim">Delete (▽)</text>
+      <rect x="-160" y="48" width="50" height="80" class="key-off"/><text x="-135" y="76" class="dim">Tab ←</text><text x="-135" y="92" class="sublabel">(▽ L0)</text>
+      <rect x="-105" y="48" width="50" height="80" class="key-off"/><text x="-80" y="76" class="dim">Tab →</text><text x="-80" y="92" class="sublabel">(▽ L0)</text>
+      <rect x="-50"  y="48" width="50" height="80" class="key-off"/><text x="-25" y="92" class="dim">Enter</text>
+    </g>
+  </g>
+
+
+  <!-- ========================================================================= -->
+  <!-- PANEL 3: LAYER 2 (NAVIGATION, WORKSPACES, F-KEYS & CHEAT SHEET)           -->
+  <!-- ========================================================================= -->
+  <rect x="20" y="1114" width="1235" height="518" class="panel"/>
+  <text x="45" y="1144" class="title">LAYER 2 — RIGHT-HAND CONCENTRIC NAVIGATION, WORKSPACES &amp; F1–F12 (Hold C or V Thumb Key)</text>
+  <text x="45" y="1164" class="subtitle">Coral = F1–F12  |  Purple = Workspaces (ASDFG)  |  Mint = Vol -/+  |  Green/Blue/Teal = Nav  |  Orange/Red = Delete  |  Cyan = Win/Browser/? SVG</text>
+
+  <!-- LEFT HAND (L2 LEDs) -->
+  <g transform="translate(45, 1190)">
+    <g transform="translate(0, 0)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">▽</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-coral"/><text x="84" y="27" class="label">F1</text>
+      <rect x="116" y="0" width="52" height="46" class="led-coral"/><text x="142" y="27" class="label">F2</text>
+      <rect x="174" y="0" width="52" height="46" class="led-coral"/><text x="200" y="27" class="label">F3</text>
+      <rect x="232" y="0" width="52" height="46" class="led-coral"/><text x="258" y="27" class="label">F4</text>
+      <rect x="290" y="0" width="52" height="46" class="led-coral"/><text x="316" y="27" class="label">F5</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(0, 52)">
+      <rect x="0"   y="0" width="52" height="46" class="led-cyan"/><text x="26" y="20" class="label">Alt+Tab</text><text x="26" y="35" class="sublabel">WinSw</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">▽</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">▽</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">▽</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">▽</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">▽</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(0, 104)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">LCtrl</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-purple"/><text x="84" y="20" class="label">Desk 1</text><text x="84" y="35" class="sublabel">(A)</text>
+      <rect x="116" y="0" width="52" height="46" class="led-purple"/><text x="142" y="20" class="label">Desk 2</text><text x="142" y="35" class="sublabel">(S)</text>
+      <rect x="174" y="0" width="52" height="46" class="led-purple"/><text x="200" y="20" class="label">Desk 3</text><text x="200" y="35" class="sublabel">(D)</text>
+      <rect x="232" y="0" width="52" height="46" class="led-purple"/><text x="258" y="20" class="label">Desk 4</text><text x="258" y="35" class="sublabel">(F)</text>
+      <rect x="290" y="0" width="52" height="46" class="led-purple"/><text x="316" y="20" class="label">Desk 5</text><text x="316" y="35" class="sublabel">(G)</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(0, 156)">
+      <rect x="0"   y="0" width="52" height="46" class="led-blue"/><text x="26" y="20" class="label">LShift</text><text x="26" y="35" class="sublabel">(Select)</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">▽</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">▽</text>
+      <rect x="174" y="0" width="52" height="46" class="key-off"/><text x="200" y="27" class="dim">▽</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">▽</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">▽</text>
+    </g>
+    <g transform="translate(0, 208)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">▽</text>
+      <rect x="58"  y="0" width="52" height="46" class="key-off"/><text x="84" y="27" class="dim">▽</text>
+      <rect x="116" y="0" width="52" height="46" class="key-off"/><text x="142" y="27" class="dim">▽</text>
+      <rect x="174" y="0" width="52" height="46" class="led-yellow"/><text x="200" y="20" class="label">HELD</text><text x="200" y="35" class="sublabel">MO(2)</text>
+      <rect x="232" y="0" width="52" height="46" class="led-yellow"/><text x="258" y="20" class="label">HELD</text><text x="258" y="35" class="sublabel">MO(2)</text>
+    </g>
+    <g transform="translate(352, 205) rotate(22)">
+      <rect x="0" y="0" width="160" height="42" class="led-red"/><text x="80" y="18" class="label">Backspace Word ←</text><text x="80" y="32" class="sublabel">Ctrl+Bksp</text>
+      <rect x="0"   y="48" width="50" height="80" class="key-off"/><text x="25" y="92" class="dim">Space</text>
+      <rect x="55"  y="48" width="50" height="80" class="led-mint"/><text x="80" y="80" class="label">Vol -</text><text x="80" y="96" class="sublabel">Down</text>
+      <rect x="110" y="48" width="50" height="80" class="led-mint"/><text x="135" y="80" class="label">Vol +</text><text x="135" y="96" class="sublabel">Up</text>
+    </g>
+  </g>
+
+  <!-- RIGHT HAND (L2 LEDs) -->
+  <g transform="translate(815, 1190)">
+    <g transform="translate(0, 0)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">▽</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-coral"/><text x="84" y="27" class="label">F6</text>
+      <rect x="116" y="0" width="52" height="46" class="led-coral"/><text x="142" y="27" class="label">F7</text>
+      <rect x="174" y="0" width="52" height="46" class="led-coral"/><text x="200" y="27" class="label">F8</text>
+      <rect x="232" y="0" width="52" height="46" class="led-coral"/><text x="258" y="27" class="label">F9</text>
+      <rect x="290" y="0" width="52" height="46" class="led-coral"/><text x="316" y="27" class="label">F10</text>
+      <rect x="348" y="0" width="52" height="46" class="led-coral"/><text x="374" y="27" class="label">F11</text>
+    </g>
+    <g transform="translate(0, 52)">
+      <rect x="0"   y="0" width="52" height="46" class="led-teal"/><text x="26" y="20" class="label">Home</text><text x="26" y="35" class="sublabel">([)</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-blue"/><text x="84" y="20" class="label">← Wrd</text><text x="84" y="35" class="sublabel">(Y)</text>
+      <rect x="116" y="0" width="52" height="46" class="led-green"/><text x="142" y="20" class="label">PgUp</text><text x="142" y="35" class="sublabel">(U)</text>
+      <rect x="174" y="0" width="52" height="46" class="led-green"/><text x="200" y="20" class="label">PgDn</text><text x="200" y="35" class="sublabel">(I)</text>
+      <rect x="232" y="0" width="52" height="46" class="led-blue"/><text x="258" y="20" class="label">Wrd →</text><text x="258" y="35" class="sublabel">(O)</text>
+      <rect x="290" y="0" width="52" height="46" class="led-teal"/><text x="316" y="20" class="label">End</text><text x="316" y="35" class="sublabel">(P)</text>
+      <rect x="348" y="0" width="52" height="46" class="led-coral"/><text x="374" y="27" class="label">F12</text>
+    </g>
+    <g transform="translate(0, 104)">
+      <rect x="0"   y="0" width="52" height="46" class="key-off"/><text x="26" y="27" class="dim">]</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-green"/><text x="84" y="20" class="label">←</text><text x="84" y="35" class="sublabel">H</text>
+      <rect x="116" y="0" width="52" height="46" class="led-green"/><text x="142" y="20" class="label">↓</text><text x="142" y="35" class="sublabel">J</text>
+      <rect x="174" y="0" width="52" height="46" class="led-green"/><text x="200" y="20" class="label">↑</text><text x="200" y="35" class="sublabel">K</text>
+      <rect x="232" y="0" width="52" height="46" class="led-green"/><text x="258" y="20" class="label">→</text><text x="258" y="35" class="sublabel">L</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">;</text>
+      <rect x="348" y="0" width="52" height="46" class="key-off"/><text x="374" y="27" class="dim">'</text>
+    </g>
+    <g transform="translate(58, 156)">
+      <rect x="0"   y="0" width="52" height="46" class="led-red"/><text x="26" y="20" class="label">BkspW</text><text x="26" y="35" class="sublabel">(N)</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-orange"/><text x="84" y="20" class="label">Bksp</text><text x="84" y="35" class="sublabel">(M)</text>
+      <rect x="116" y="0" width="52" height="46" class="led-orange"/><text x="142" y="20" class="label">Delete</text><text x="142" y="35" class="sublabel">(,)</text>
+      <rect x="174" y="0" width="52" height="46" class="led-red"/><text x="200" y="20" class="label">DelWrd</text><text x="200" y="35" class="sublabel">(.)</text>
+      <rect x="232" y="0" width="52" height="46" class="led-cyan"/><text x="258" y="20" class="label">? SVG</text><text x="258" y="35" class="sublabel">(/) Cheat</text>
+      <rect x="290" y="0" width="52" height="46" class="key-off"/><text x="316" y="27" class="dim">RShift</text>
+    </g>
+    <g transform="translate(116, 208)">
+      <rect x="0"   y="0" width="52" height="46" class="led-green"/><text x="26" y="27" class="label">←</text>
+      <rect x="58"  y="0" width="52" height="46" class="led-green"/><text x="84" y="27" class="label">→</text>
+      <rect x="116" y="0" width="52" height="46" class="led-green"/><text x="142" y="27" class="label">↓</text>
+      <rect x="174" y="0" width="52" height="46" class="led-green"/><text x="200" y="27" class="label">↑</text>
+      <rect x="232" y="0" width="52" height="46" class="key-off"/><text x="258" y="27" class="dim">RCtrl</text>
+    </g>
+    <g transform="translate(48, 205) rotate(-22)">
+      <rect x="-160" y="0" width="160" height="42" class="led-red"/><text x="-80" y="18" class="label">Delete Word →</text><text x="-80" y="32" class="sublabel">Ctrl+Del</text>
+      <rect x="-160" y="48" width="50" height="80" class="led-cyan"/><text x="-135" y="76" class="label">Back</text><text x="-135" y="92" class="sublabel">Btn4 /</text><text x="-135" y="106" class="sublabel">Browser</text>
+      <rect x="-105" y="48" width="50" height="80" class="led-cyan"/><text x="-80" y="76" class="label">Fwd</text><text x="-80" y="92" class="sublabel">Btn5 /</text><text x="-80" y="106" class="sublabel">Browser</text>
+      <rect x="-50"  y="48" width="50" height="80" class="key-off"/><text x="-25" y="92" class="dim">Enter</text>
+    </g>
+  </g>
+</svg>
