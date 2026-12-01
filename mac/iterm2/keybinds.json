@@ -5,11 +5,11 @@
       "Guid": "6c8b6f3e-3d58-4a1e-9c2f-4e1a9d7b5c01",
       "Dynamic Profile Parent Name": "Default",
       "Keyboard Map": {
-        "0xf702-0x40000": {
+        "0xf702-0x240000": {
           "Action": 10,
           "Text": "b"
         },
-        "0xf703-0x40000": {
+        "0xf703-0x240000": {
           "Action": 10,
           "Text": "f"
         },
