@@ -22,7 +22,7 @@ The design goal is **one consistent muscle memory** across Linux, Windows, and m
 
 - `moonlander/` — ZSA Moonlander QMK source (`zsa_moonlander_bcsf-linux_source/`), Linux Rev A/B build script (`build_moonlander.sh`), Layer 2 SVG cheat sheet (`cheat_sheet.svg`), Windows Layer 2 HUD (`moonlander_hud.ps1`), and audio spectrum visualizer (`moonlander_audio_viz.py`).
 - `mac/karabiner/` — Karabiner-Elements `karabiner.json` and `assets/complex_modifications/ctrl_shortcuts.json`.
-- `mac/iterm2/keybinds.json` — iTerm2 Dynamic Profile (`Keybinds`, inheriting from `Default`).
+- `mac/iterm2/keybinds.json` — iTerm2 Dynamic Profile (`Keybinds`).
 - `setup-mac.sh` — Idempotent macOS setup script.
 
 ## macOS Setup
