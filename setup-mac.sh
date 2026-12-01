@@ -66,5 +66,6 @@ disable_symbolic_hotkey 80 123
 disable_symbolic_hotkey 81 124
 disable_symbolic_hotkey 82 124
 
+killall -u "$USER" cfprefsd >/dev/null 2>&1 || true
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 echo "Done. In iTerm2 -> Settings -> Profiles, set 'Keybinds' as Default if not already active."
