@@ -9,6 +9,15 @@ The design goal is **one consistent muscle memory** across Linux, Windows, and m
 - `Ctrl + Left/Right` (plus `Shift` for selection), `Ctrl + Backspace`, and `Ctrl + Delete` jump/delete by word in both macOS GUI apps (mapped to `Option + ...` via Karabiner) and iTerm2 (mapped to `Esc+b`, `Esc+f`, `0x1b 0x7f`, `Esc+d` via the `Keybinds` Dynamic Profile, with Mission Control Spaces `^←`/`^→` disabled).
 - Other macOS `Cmd-*` shortcuts (`Cmd-T`, `Cmd-W`, `Cmd-L`, `Cmd-Q`, etc.) and window-manager modifiers (`Opt`, `Cmd`, `MEH`) remain untouched.
 
+## Design Constraints & Open Options
+
+- **One word-editing muscle memory:** `Ctrl + Left/Right/Backspace/Delete` (plus `Ctrl+Shift+Left/Right` for selection) must behave identically across macOS GUI apps, iTerm2, and Moonlander Layer 2 (`LCTL(...)`)—do not fall back to `Option + Arrow` in Mac apps.
+- **No global `Ctrl → Cmd` modifier swap:** Keep selective `Ctrl-*` rules rather than remapping `left_control → left_command`. A blanket swap breaks `Ctrl-C/V` inside iTerm2, turns Moonlander Layer 2's `LCTL(Left/Right/Bspc/Del)` into whole-line `Cmd` jumps/deletes, hijacks `Ctrl+Tab` (App Switcher) and `Ctrl+Cmd+Q` (Quit), and collides with `caps_lock → left_control` in Karabiner Simple Modifications.
+- **Keep window-manager modifiers untouched & scope narrow:** Never add `"optional": ["any"]` to Karabiner `control` rules (it would swallow `MEH` / `Ctrl+Shift+Alt` chords on Moonlander Layer 2). `Opt`/`Alt`, `Cmd`/`Super`, `MEH`, and `Hyper` remain free, and window-manager/shell/app dotfiles (AeroSpace, `i3`, `xmonad`, `.zshrc`, `alacritty.toml`) stay in the separate dotfiles repo.
+- **Deferred (open later, not worth the complexity today):**
+  - *Mac-specific Moonlander firmware layer:* Keeping one OS-agnostic layout (`Caps Lock` = `left_control`, Layer 2 = `LCTL(...)`) avoids per-host layer switching for little current gain.
+  - *Extra browser/GUI `Ctrl-*` mappings (`Ctrl-W/F/Q/T/A/Z`, etc.):* Outside iTerm2, stick to native macOS `Cmd-*` bindings to keep Karabiner minimal.
+
 ## Layout
 
 - `moonlander/` — ZSA Moonlander QMK source (`zsa_moonlander_bcsf-linux_source/`), Linux Rev A/B build script (`build_moonlander.sh`), Layer 2 SVG cheat sheet (`cheat_sheet.svg`), Windows Layer 2 HUD (`moonlander_hud.ps1`), and audio spectrum visualizer (`moonlander_audio_viz.py`).
@@ -28,7 +37,7 @@ Then in iTerm2 → **Settings → Profiles**, select **`Keybinds`** and set it a
 
 ## Zsh / Bash Word Navigation Note (Optional)
 
-If your remote or Linux shell does not bind `Ctrl+Left/Right` (`\e[1;5D` / `\e[1;5C`) by default, add to `~/.zshrc`:
+In iTerm2 on macOS, the `Keybinds` profile translates `Ctrl+Left/Right` into `Esc+b` / `Esc+f`, which Zsh's default `emacs` keymap already handles with no `.zshrc` changes. In terminals that pass raw xterm sequences (`\e[1;5D` / `\e[1;5C`) such as Linux Alacritty or Windows Terminal, `bash` typically picks them up from `/etc/inputrc`, while `zsh` needs them in `~/.zshrc`:
 
 ```zsh
 bindkey '^[[1;5D' backward-word
