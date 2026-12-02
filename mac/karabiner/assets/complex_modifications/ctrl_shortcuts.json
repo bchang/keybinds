@@ -98,6 +98,19 @@
           ]
         }
       ]
+    },
+    {
+      "description": "Cmd-P -> Cmd-Space (Spotlight / launcher, matching i3 Mod4+p)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "p",
+            "modifiers": { "mandatory": ["command"] }
+          },
+          "to": [{ "key_code": "spacebar", "modifiers": ["left_command"] }]
+        }
+      ]
     }
   ]
 }
