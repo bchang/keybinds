@@ -4,7 +4,8 @@ set -euo pipefail
 # Idempotent macOS setup for keybinds:
 # - Symlinks ~/.config/karabiner as a directory (Karabiner overwrites file symlinks).
 # - Symlinks the iTerm2 Dynamic Profile (mac/iterm2/keybinds.json).
-# - Disables Mission Control Ctrl+Left/Right Spaces hotkeys (79-82) so iTerm2 receives them.
+# - Moves Mission Control / Spaces shortcuts (32, 33, 79, 81) to Ctrl+Cmd+Arrow (9699328 = 0x940000)
+#   and disables 80/82 so Ctrl+Left/Right goes to iTerm2/apps.
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "setup-mac.sh is only intended for macOS (Darwin)." >&2
@@ -42,29 +43,43 @@ fi
 "$PB" -c "Print :AppleSymbolicHotKeys" "$PLIST" >/dev/null 2>&1 || \
   "$PB" -c "Add :AppleSymbolicHotKeys dict" "$PLIST"
 
+set_symbolic_hotkey() {
+  local id="$1"
+  local enabled="$2"
+  local keycode="$3"
+  local flags="$4"
+  "$PB" -c "Delete :AppleSymbolicHotKeys:${id}" "$PLIST" >/dev/null 2>&1 || true
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id} dict" "$PLIST"
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:enabled bool ${enabled}" "$PLIST"
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value dict" "$PLIST"
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:type string standard" "$PLIST"
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters array" "$PLIST"
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters: integer 65535" "$PLIST"
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters: integer ${keycode}" "$PLIST"
+  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters: integer ${flags}" "$PLIST"
+  echo "Configured AppleSymbolicHotKeys:${id} (enabled=${enabled})"
+}
+
 disable_symbolic_hotkey() {
   local id="$1"
-  local keycode="$2"
   if "$PB" -c "Set :AppleSymbolicHotKeys:${id}:enabled false" "$PLIST" >/dev/null 2>&1; then
     echo "Disabled AppleSymbolicHotKeys:$id"
     return 0
   fi
   "$PB" -c "Add :AppleSymbolicHotKeys:${id} dict" "$PLIST"
   "$PB" -c "Add :AppleSymbolicHotKeys:${id}:enabled bool false" "$PLIST"
-  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value dict" "$PLIST"
-  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:type string standard" "$PLIST"
-  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters array" "$PLIST"
-  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters: integer 65535" "$PLIST"
-  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters: integer ${keycode}" "$PLIST"
-  "$PB" -c "Add :AppleSymbolicHotKeys:${id}:value:parameters: integer 262144" "$PLIST"
   echo "Added disabled AppleSymbolicHotKeys:$id"
 }
 
-# 79/80: Move left a space; 81/82: Move right a space
-disable_symbolic_hotkey 79 123
-disable_symbolic_hotkey 80 123
-disable_symbolic_hotkey 81 124
-disable_symbolic_hotkey 82 124
+# Mission Control & Spaces -> Ctrl+Cmd+Arrow (flags=9699328 / 0x940000)
+# 32: Mission Control (Up=126), 33: App windows (Down=125)
+# 79: Move left a space (Left=123), 81: Move right a space (Right=124)
+set_symbolic_hotkey 32 true 126 9699328
+set_symbolic_hotkey 33 true 125 9699328
+set_symbolic_hotkey 79 true 123 9699328
+set_symbolic_hotkey 81 true 124 9699328
+disable_symbolic_hotkey 80
+disable_symbolic_hotkey 82
 
 killall -u "$USER" cfprefsd >/dev/null 2>&1 || true
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u

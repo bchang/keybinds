@@ -6,7 +6,7 @@ The design goal is **one consistent muscle memory** across Linux, Windows, and m
 
 - `Caps Lock` behaves as `Ctrl` everywhere (Moonlander firmware + MacBook built-in keyboard via Karabiner).
 - `Ctrl-C`, `Ctrl-X`, `Ctrl-V` (`Ctrl-Shift-V` preserves Shift) map to `Cmd-C/X/V` globally on macOS—including iTerm2—with `Ctrl-Shift-C` sending raw `Ctrl-C` (`SIGINT`).
-- `Ctrl + Left/Right` (plus `Shift` for selection), `Ctrl + Backspace`, and `Ctrl + Delete` jump/delete by word in both macOS GUI apps (mapped to `Option + ...` via Karabiner) and iTerm2 (mapped to `Esc+b`, `Esc+f`, `0x1b 0x7f`, `Esc+d` via the `Keybinds` Dynamic Profile, with Mission Control Spaces `^←`/`^→` disabled).
+- `Ctrl + Left/Right` (plus `Shift` for selection), `Ctrl + Backspace`, and `Ctrl + Delete` jump/delete by word in both macOS GUI apps (mapped to `Option + ...` via Karabiner) and iTerm2 (mapped to `Esc+b`, `Esc+f`, `0x1b 0x7f`, `Esc+d` via the `Keybinds` Dynamic Profile, with Mission Control / Spaces shortcuts moved to `Ctrl+Cmd+Up/Down/Left/Right`).
 - `Cmd-P` maps to `Cmd-Space` (Spotlight / launcher, matching `Mod4+p` in i3; `Ctrl-P` stays untouched for shell/Vim/Cocoa history and completion).
 - Other macOS `Cmd-*` shortcuts (`Cmd-T`, `Cmd-W`, `Cmd-L`, `Cmd-Q`, etc.) and window-manager modifiers (`Opt`, `Cmd`, `MEH`) remain untouched.
 
