@@ -1,137 +1,197 @@
 {
-  "global": {
-    "check_for_updates_on_startup": true,
-    "show_in_menu_bar": true,
-    "show_profile_name_in_menu_bar": false
-  },
-  "profiles": [
-    {
-      "name": "Default",
-      "selected": true,
-      "simple_modifications": [
+    "global": { "show_in_menu_bar": false },
+    "profiles": [
         {
-          "from": { "key_code": "caps_lock" },
-          "to": [{ "key_code": "left_control" }]
+            "complex_modifications": {
+                "rules": [
+                    {
+                        "description": "Global Ctrl-C/X/V -> Cmd-C/X/V (Ctrl-Shift-C -> Ctrl-C for Interrupt)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": { "mandatory": ["control", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "c",
+                                        "modifiers": ["left_control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": { "mandatory": ["control"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "c",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "x",
+                                    "modifiers": { "mandatory": ["control"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "x",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "v",
+                                    "modifiers": {
+                                        "mandatory": ["control"],
+                                        "optional": ["shift"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "v",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Word navigation/deletion (Ctrl+Arrow/Backspace/Delete -> Option+...) outside terminals",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^com\\.apple\\.Terminal$"
+                                        ],
+                                        "type": "frontmost_application_unless"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_arrow",
+                                    "modifiers": {
+                                        "mandatory": ["control"],
+                                        "optional": ["shift"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_arrow",
+                                        "modifiers": ["left_option"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^com\\.apple\\.Terminal$"
+                                        ],
+                                        "type": "frontmost_application_unless"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "right_arrow",
+                                    "modifiers": {
+                                        "mandatory": ["control"],
+                                        "optional": ["shift"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "right_arrow",
+                                        "modifiers": ["left_option"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^com\\.apple\\.Terminal$"
+                                        ],
+                                        "type": "frontmost_application_unless"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "delete_or_backspace",
+                                    "modifiers": { "mandatory": ["control"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "delete_or_backspace",
+                                        "modifiers": ["left_option"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.googlecode\\.iterm2$",
+                                            "^com\\.apple\\.Terminal$"
+                                        ],
+                                        "type": "frontmost_application_unless"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "delete_forward",
+                                    "modifiers": { "mandatory": ["control"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "delete_forward",
+                                        "modifiers": ["left_option"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Cmd-P -> Cmd-Space (Spotlight / launcher, matching i3 Mod4+p)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "p",
+                                    "modifiers": { "mandatory": ["command"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "spacebar",
+                                        "modifiers": ["left_command"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "name": "Default",
+            "selected": true,
+            "simple_modifications": [
+                {
+                    "from": { "key_code": "caps_lock" },
+                    "to": [{ "key_code": "left_control" }]
+                }
+            ],
+            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
         }
-      ],
-      "complex_modifications": {
-        "parameters": {
-          "basic.simultaneous_threshold_milliseconds": 50
-        },
-        "rules": [
-          {
-            "description": "Global Ctrl-C/X/V -> Cmd-C/X/V (Ctrl-Shift-C -> Ctrl-C for Interrupt)",
-            "manipulators": [
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "c",
-                  "modifiers": { "mandatory": ["control", "shift"] }
-                },
-                "to": [{ "key_code": "c", "modifiers": ["left_control"] }]
-              },
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "c",
-                  "modifiers": { "mandatory": ["control"] }
-                },
-                "to": [{ "key_code": "c", "modifiers": ["left_command"] }]
-              },
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "x",
-                  "modifiers": { "mandatory": ["control"] }
-                },
-                "to": [{ "key_code": "x", "modifiers": ["left_command"] }]
-              },
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "v",
-                  "modifiers": { "mandatory": ["control"], "optional": ["shift"] }
-                },
-                "to": [{ "key_code": "v", "modifiers": ["left_command"] }]
-              }
-            ]
-          },
-          {
-            "description": "Word navigation/deletion (Ctrl+Arrow/Backspace/Delete -> Option+...) outside terminals",
-            "manipulators": [
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "left_arrow",
-                  "modifiers": { "mandatory": ["control"], "optional": ["shift"] }
-                },
-                "to": [{ "key_code": "left_arrow", "modifiers": ["left_option"] }],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_unless",
-                    "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "right_arrow",
-                  "modifiers": { "mandatory": ["control"], "optional": ["shift"] }
-                },
-                "to": [{ "key_code": "right_arrow", "modifiers": ["left_option"] }],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_unless",
-                    "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "delete_or_backspace",
-                  "modifiers": { "mandatory": ["control"] }
-                },
-                "to": [{ "key_code": "delete_or_backspace", "modifiers": ["left_option"] }],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_unless",
-                    "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
-                  }
-                ]
-              },
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "delete_forward",
-                  "modifiers": { "mandatory": ["control"] }
-                },
-                "to": [{ "key_code": "delete_forward", "modifiers": ["left_option"] }],
-                "conditions": [
-                  {
-                    "type": "frontmost_application_unless",
-                    "bundle_identifiers": ["^com\\.googlecode\\.iterm2$", "^com\\.apple\\.Terminal$"]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "description": "Cmd-P -> Cmd-Space (Spotlight / launcher, matching i3 Mod4+p)",
-            "manipulators": [
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "p",
-                  "modifiers": { "mandatory": ["command"] }
-                },
-                "to": [{ "key_code": "spacebar", "modifiers": ["left_command"] }]
-              }
-            ]
-          }
-        ]
-      }
-    }
-  ]
+    ]
 }
